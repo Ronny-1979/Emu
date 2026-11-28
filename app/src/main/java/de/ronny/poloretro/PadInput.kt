@@ -25,6 +25,19 @@ object PadInput {
         return !dev.isVirtual && isPadKeyCode(event.keyCode)
     }
 
+    /** Alle Eingabegeräte, die Android gerade meldet, als eine Zeile (für das Protokoll). */
+    fun describeDevices(): String {
+        val parts = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
+            .filter { !it.isVirtual }
+            .map { "[${it.id}: \"${it.name}\" %04x:%04x Quelle 0x${Integer.toHexString(it.sources)}]".format(it.vendorId, it.productId) }
+        return if (parts.isEmpty()) "keine" else parts.joinToString(" ")
+    }
+
+    /** Zählt echte Controller (Gamepad oder Joystick). */
+    fun countPads(): Int = InputDevice.getDeviceIds().count { id ->
+        InputDevice.getDevice(id)?.let { !it.isVirtual && isPadSource(it.sources) } == true
+    }
+
     private val logged = HashSet<Int>()
 
     /** Schreibt je Eingabegerät einmal ins Protokoll, wie es sich meldet (hilft bei der Fehlersuche). */

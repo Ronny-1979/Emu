@@ -102,6 +102,11 @@ class SettingsActivity : Activity() {
         // ---- 8. Hilfe bei Problemen
         section("Fehlersuche")
         note("Das Protokoll hilft, wenn etwas nicht klappt, zum Beispiel der Stick nicht erkannt wird. Du kannst es mir per Mail oder Teilen schicken.")
+        action("Controller neu suchen") {
+            val n = PadInput.countPads()
+            DiagLog.add("Controller neu suchen: $n gefunden. " + PadInput.describeDevices())
+            toast(if (n > 0) "Controller gefunden: $n" else "Kein Controller gemeldet. Stick kurz ziehen und wieder anstecken")
+        }
         action("Protokoll anzeigen") { showLog() }
         action("Protokoll teilen / per Mail senden") { shareLog() }
         action("Protokoll auf USB-Stick speichern") { exportLog() }

@@ -74,6 +74,7 @@ class MainActivity : Activity() {
         clearSearch()
         refresh()
         startStickWatch()
+        watchInputDevices(true)
         when (intent?.getStringExtra(EXTRA_ACTION)) {
             ACTION_IMPORT -> { intent.removeExtra(EXTRA_ACTION); startImport() }
             ACTION_PICK -> { intent.removeExtra(EXTRA_ACTION); pickFolder() }
@@ -84,6 +85,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         super.onPause()
         stopStickWatch()
+        watchInputDevices(false)
     }
 
     // ---------------------------------------------------------------- USB-Stick beobachten
@@ -138,6 +140,25 @@ class MainActivity : Activity() {
         stickReceiver = null
     }
 
+    private var inputListener: android.hardware.input.InputManager.InputDeviceListener? = null
+
+    /** Schreibt ins Protokoll, wann Android Eingabegeräte (Controller) meldet oder verliert. */
+    private fun watchInputDevices(on: Boolean) {
+        val im = getSystemService(android.content.Context.INPUT_SERVICE) as android.hardware.input.InputManager
+        inputListener?.let { im.unregisterInputDeviceListener(it) }
+        inputListener = null
+        if (!on) return
+        val l = object : android.hardware.input.InputManager.InputDeviceListener {
+            override fun onInputDeviceAdded(deviceId: Int) {
+                DiagLog.add("Eingabegerät gemeldet: " + (android.view.InputDevice.getDevice(deviceId)?.name ?: "Nr. $deviceId"))
+            }
+            override fun onInputDeviceRemoved(deviceId: Int) { DiagLog.add("Eingabegerät getrennt: Nr. $deviceId") }
+            override fun onInputDeviceChanged(deviceId: Int) {}
+        }
+        inputListener = l
+        im.registerInputDeviceListener(l, handler)
+    }
+
     private fun logUsbState(reason: String) {
         val sb = StringBuilder()
         try {
@@ -160,6 +181,7 @@ class MainActivity : Activity() {
         } catch (t: Throwable) {
             sb.append("| Laufwerke: nicht lesbar (${t.javaClass.simpleName})")
         }
+        sb.append(" | Eingabegeräte: ").append(PadInput.describeDevices())
         val text = sb.toString()
         if (text != lastUsbState) {
             lastUsbState = text

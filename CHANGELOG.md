@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.5.9
+- Controller: Neuer Knopf „Controller neu suchen“ im Spielmenü und in den Einstellungen. Das Protokoll nennt jetzt beim Start, beim Spielstart und bei jeder Meldung von Android, welche Eingabegeräte vorhanden sind. So sehen wir, wenn der Stick auf USB-Ebene da ist, aber Android ihn nicht als Controller meldet.
+
 ## 0.5.8
 - Mega Drive: Passt die Prüfsumme nicht (geänderter oder fehlerhafter Dump), erkennt die App das Spiel über die Produktnummer im ROM-Kopf, auch bei .smd-Dateien. Es zählt nur, wenn es genau eine Standardfassung dazu gibt (keine Betas, Hacks, Sammlungen). Das Protokoll nennt den Weg (Prüfsumme oder Produktnummer).
 

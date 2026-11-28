@@ -119,6 +119,7 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
         }
 
         mapping = prefs.mappingFor(system)
+        DiagLog.add("Eingabegeräte beim Spielstart: " + PadInput.describeDevices())
         DiagLog.add("Starte \"${game.title}\" (${system.label}), Core ${system.coreLib}, Datei ${romFile.name} (${romFile.length() / 1024} KB)")
 
         val data = GLRetroViewData(this).apply {
@@ -446,6 +447,12 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
         add(right, aspectButton)
         add(right, soundButton)
         heading(right, "STEUERUNG")
+        add(right, Ui.button(this, "Controller neu suchen", onClick = {
+            val n = PadInput.countPads()
+            DiagLog.add("Controller neu suchen: $n gefunden. " + PadInput.describeDevices())
+            updateOverlayVisibility()
+            showNotice(if (n > 0) "Controller gefunden: $n" else "Kein Controller gemeldet. Stick kurz ziehen und wieder anstecken", 3000)
+        }))
         add(right, Ui.button(this, "Tasten belegen (Controller)", onClick = {
             startActivity(Intent(this, ControllerActivity::class.java).putExtra(ControllerActivity.EXTRA_SYSTEM, system.id))
         }))
