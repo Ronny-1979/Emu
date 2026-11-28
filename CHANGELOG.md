@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.5.11
+- Fehlersuche: Abstürze schreiben ihre Fehlermeldung ins Protokoll. Beim Spielstart steht in 7 Schritten, wie weit die App gekommen ist.
+
 ## 0.5.10
 - Tastenleiste unten (A Starten / X Spielmenü / Y Favorit): etwas weiter nach unten gerückt, damit der Abstand nach oben und unten gleicher aussieht.
 

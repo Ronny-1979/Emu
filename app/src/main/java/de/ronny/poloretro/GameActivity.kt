@@ -134,14 +134,18 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
             preferLowLatencyAudio = prefs.lowLatencyAudio
             skipDuplicateFrames = false
         }
+        DiagLog.add("Schritt 1: Ansicht wird erzeugt")
         retroView = GLRetroView(this, data)
         // Nur 2D-Konsolen: Der N64-Kern zeichnet mit der Grafikkarte, dort geht Run-Ahead nicht.
         retroView.runAhead = prefs.runAhead && system != RetroSystem.N64
         // Zurückspulen mit L2: nicht beim N64 (dort ist L2 die Z-Taste und der Kern zeichnet mit der Grafikkarte).
         rewindOn = prefs.rewind && system != RetroSystem.N64
         retroView.rewind = rewindOn
+        DiagLog.add("Schritt 2: Bildformat")
         applyAspectMode()
+        DiagLog.add("Schritt 3: Kern wird gestartet")
         lifecycle.addObserver(retroView)
+        DiagLog.add("Schritt 4: Kern gestartet")
 
         val root = FrameLayout(this).apply { setBackgroundColor(0xFF000000.toInt()) }
         root.addView(retroView, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
@@ -178,10 +182,12 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
         }
         logDisplayRate()
 
+        DiagLog.add("Schritt 5: Menü wird gebaut")
         menuLayer = buildMenu()
         menuLayer.visibility = View.GONE
         root.addView(menuLayer, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
 
+        DiagLog.add("Schritt 6: Oberfläche wird gezeigt")
         setContentView(root)
         hideSystemUi()
         // Stick/Steuerkreuz-Bewegungen sonst erst mit dem nächsten Bildtakt zustellen lassen (Android 12+).
@@ -211,6 +217,7 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
         }
         if (prefs.showFps) startFpsCounter()
         showNotice("Menü: Zurück-Taste oder Select+Start halten", 3500)
+        DiagLog.add("Schritt 7: Start fertig")
     }
 
     @Suppress("DEPRECATION")

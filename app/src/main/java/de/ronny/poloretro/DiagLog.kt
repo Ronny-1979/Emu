@@ -29,6 +29,16 @@ object DiagLog {
         }
         file = f
         add("--- Zockpit ${BuildConfig.VERSION_NAME} gestartet ---")
+        // Java-Abstürze mit Fehlermeldung ins Protokoll schreiben, bevor die App beendet wird.
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        Thread.setDefaultUncaughtExceptionHandler { thread, error ->
+            try {
+                val trace = error.stackTrace.take(12).joinToString(" <- ") { "${it.className.substringAfterLast('.')}.${it.methodName}:${it.lineNumber}" }
+                add("ABSTURZ in ${thread.name}: ${error.javaClass.name}: ${error.message} | $trace")
+                error.cause?.let { add("Ursache: ${it.javaClass.name}: ${it.message}") }
+            } catch (_: Throwable) { }
+            previous?.uncaughtException(thread, error)
+        }
     }
 
     @Synchronized
