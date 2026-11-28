@@ -67,6 +67,7 @@ class SettingsActivity : Activity() {
         // ---- 3. Controller und Steuerung
         section("Controller")
         action("Tasten belegen (Steuerung)") { startActivity(Intent(this, ControllerActivity::class.java)) }
+        toggle("Controller 2 wie Controller 1 verwenden (aus, wenn zwei Spieler spielen)", prefs.pad2AsPad1) { prefs.pad2AsPad1 = it }
         toggle("Rütteln (Controller vibriert, ab dem nächsten Spielstart)", prefs.rumble) { prefs.rumble = it }
         toggle("Mega Drive: 6-Tasten-Controller statt 3 Tasten", prefs.genesis6) { prefs.genesis6 = it }
 

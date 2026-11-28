@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.5.13
+- Controller: Neue Einstellung „Controller 2 wie Controller 1 verwenden“ (Standard: an). Dann steuert auch der zweite Controller Spieler 1, zum Beispiel wenn Controller 1 defekt ist. Aus: Jeder Controller behält die Nummer, die Android ihm gibt, damit zwei Spieler möglich sind. Ersetzt die Änderung aus 0.5.12 (alle immer Spieler 1).
+
 ## 0.5.12
 - Controller: Jeder Controller steuert jetzt immer Spieler 1. Android meldete ihn nach dem Kaltstart des Radios manchmal als Spieler 2, dann kamen die Tasten im Spiel nicht an (Stick ziehen und stecken half, weil er danach wieder Nummer 1 bekam).
 

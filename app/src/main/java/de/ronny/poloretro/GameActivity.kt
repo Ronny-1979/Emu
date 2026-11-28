@@ -931,7 +931,7 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
         val pad = if (added) InputDevice.getDevice(deviceId)?.takeIf { isGamepad(it) } else null
         showNotice(
             when {
-                pad != null -> "Controller verbunden"
+                pad != null -> "Controller verbunden (Spieler ${portOf(pad) + 1})"
                 added -> "Eingabegerät verbunden"
                 else -> "Eingabegerät getrennt"
             },
@@ -941,11 +941,14 @@ class GameActivity : ComponentActivity(), TouchOverlayView.Listener {
     }
 
     /**
-     * Es gibt im Auto nur einen Spieler: Jeder Controller steuert Spieler 1. Android meldet manchmal Nummer 2
-     * (zum Beispiel nach dem Kaltstart des Radios), dann kamen die Tasten im Spiel nicht an.
+     * Spielernummer des Controllers (0 = Spieler 1). Ist "Controller 2 wie Controller 1" an, steuert auch der
+     * zweite Controller Spieler 1. Sonst gilt die Nummer, die Android dem Controller gibt.
      */
-    @Suppress("UNUSED_PARAMETER")
-    private fun portOf(device: InputDevice?): Int = 0
+    private fun portOf(device: InputDevice?): Int {
+        val n = device?.controllerNumber ?: 0
+        val port = if (n > 0) (n - 1).coerceAtMost(3) else 0
+        return if (port == 1 && prefs.pad2AsPad1) 0 else port
+    }
 
     // ---------------------------------------------------------------- Eingabe an das Spiel
 

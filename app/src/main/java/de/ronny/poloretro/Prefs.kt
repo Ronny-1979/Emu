@@ -127,6 +127,11 @@ class Prefs(context: Context) {
         get() = sp.getInt("aspect_mode", 0).coerceIn(0, 2)
         set(v) = sp.edit().putInt("aspect_mode", v.coerceIn(0, 2)).apply()
 
+    /** Der zweite Controller (zum Beispiel am Doppel-Adapter) steuert Spieler 1, solange Controller 1 fehlt oder defekt ist. */
+    var pad2AsPad1: Boolean
+        get() = sp.getBoolean("pad2_as_pad1", true)
+        set(v) = sp.edit().putBoolean("pad2_as_pad1", v).apply()
+
     var rewind: Boolean
         get() = sp.getBoolean("rewind", true)
         set(v) = sp.edit().putBoolean("rewind", v).apply()
