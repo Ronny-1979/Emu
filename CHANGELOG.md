@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.5.12
+- Controller: Jeder Controller steuert jetzt immer Spieler 1. Android meldete ihn nach dem Kaltstart des Radios manchmal als Spieler 2, dann kamen die Tasten im Spiel nicht an (Stick ziehen und stecken half, weil er danach wieder Nummer 1 bekam).
+
 ## 0.5.11
 - Fehlersuche: Abstürze schreiben ihre Fehlermeldung ins Protokoll. Beim Spielstart steht in 7 Schritten, wie weit die App gekommen ist.
 
