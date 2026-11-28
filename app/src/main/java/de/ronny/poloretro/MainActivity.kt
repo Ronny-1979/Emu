@@ -354,7 +354,7 @@ class MainActivity : Activity() {
         val hints = Ui.horizontal(ctx).apply {
             setBackgroundColor(0xFF0A0D10.toInt())
             gravity = Gravity.CENTER
-            setPadding(0, Ui.dp(ctx, 3), 0, Ui.dp(ctx, 18))
+            setPadding(0, Ui.dp(ctx, 7), 0, Ui.dp(ctx, 14))
         }
         hints.addView(hint("A", "Starten"))
         hints.addView(hint("X", "Spielmenü"))

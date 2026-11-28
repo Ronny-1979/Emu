@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.5.10
+- Tastenleiste unten (A Starten / X Spielmenü / Y Favorit): etwas weiter nach unten gerückt, damit der Abstand nach oben und unten gleicher aussieht.
+
 ## 0.5.9
 - Controller: Neuer Knopf „Controller neu suchen“ im Spielmenü und in den Einstellungen. Das Protokoll nennt jetzt beim Start, beim Spielstart und bei jeder Meldung von Android, welche Eingabegeräte vorhanden sind. So sehen wir, wenn der Stick auf USB-Ebene da ist, aber Android ihn nicht als Controller meldet.
 
